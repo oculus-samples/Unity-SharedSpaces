@@ -24,7 +24,7 @@ Next, clone this repository using the "Code" button above or this command:
 git clone https://github.com/oculus-samples/Unity-SharedSpaces.git
 ```
 
-To run the showcase, open the project folder in *Unity 6000.0.59f2* or newer. Load the [Assets/SharedSpaces/Scenes/Startup](Assets/SharedSpaces/Scenes/Startup.unity) scene.
+To run the showcase, open the project folder in *Unity 6000.3.13f1* or newer. Load the [Assets/SharedSpaces/Scenes/Startup](Assets/SharedSpaces/Scenes/Startup.unity) scene.
 
 Upon loading the scene, you may see this pop-up:
 
@@ -49,13 +49,22 @@ The Photon Realtime transport should now work. Verify network traffic on your Ph
 
 ### Where are the Meta and Photon packages?
 
-The Meta packages are referenced in the [Packages/manifest.json](./Packages/manifest.json) file; update them using the Package Manager within the Unity Editor.
+The Meta packages are referenced in the [Packages/manifest.json](./Packages/manifest.json) file; update them using the Package Manager within the Unity Editor:
+
+- [Meta XR SDK](https://assetstore.unity.com/packages/sdk/meta-xr-sdk-9022845) (Unity Package Manager):
+   - Core SDK 210.0.0
+   - Platform SDK 210.0.0
+   - Audio SDK 209.0.0
+
+The Meta XR SDK packages listed above are released under the [Oculus SDK License Agreement](https://developer.oculus.com/licenses/oculussdk/).
+
+The Meta XR Simulator is a standalone app; it is no longer a Unity package.
 
 To keep the project organized, the [Photon Voice 2](https://assetstore.unity.com/packages/tools/audio/photon-voice-2-130518) package is stored in the [Packages](./Packages) folder. To update, import their updated Asset Store packages, then copy them into their respective `Packages` folders.
 
 The *Photon Voice 2* package is released under the *[License Agreement for Exit Games Photon](./Packages/Photon/Photon/license.txt)*.
 
-The Photon Realtime package is referenced in [Packages/manifest.json](./Packages/manifest.json) as `com.mlapi.contrib.transport.photon-realtime`.
+The Photon Realtime transport for Netcode for GameObjects (`com.community.netcode.transport.photon-realtime`) is embedded in the [Packages](./Packages/com.community.netcode.transport.photon-realtime@9ce49ba7e4) folder.
 
 ## Getting the Code
 
