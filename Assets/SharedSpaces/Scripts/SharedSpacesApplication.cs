@@ -184,6 +184,11 @@ public class SharedSpacesApplication : MonoBehaviour
 
         Debug.Log("Oculus Platform SDK initialized successfully");
 
+        // Register right away: the Platform SDK no longer queues a join intent (invite or deeplink
+        // launch) that arrives before its callback is set.
+        GroupPresence.SetJoinIntentReceivedNotificationCallback(OnJoinIntentReceived);
+        GroupPresence.SetInvitationsSentNotificationCallback(OnInvitationsSent);
+
         Entitlements.IsUserEntitledToApplication().OnComplete(msg =>
         {
             if (msg.IsError)
@@ -192,12 +197,25 @@ public class SharedSpacesApplication : MonoBehaviour
                 return;
             }
 
-            launchType = ApplicationLifecycle.GetLaunchDetails().LaunchType;
+            ApplicationLifecycle.GetLaunchDetailsRequest().OnComplete(launchDetails =>
+            {
+                if (launchDetails.IsError)
+                {
+                    LogError("Cannot get launch details", launchDetails.GetError());
 
-            GroupPresence.SetJoinIntentReceivedNotificationCallback(OnJoinIntentReceived);
-            GroupPresence.SetInvitationsSentNotificationCallback(OnInvitationsSent);
+                    // Start in the lobby, as a normal launch does, unless a join intent already chose the destination.
+                    if (groupPresenceState == null)
+                    {
+                        launchType = LaunchType.Normal;
+                    }
+                }
+                else
+                {
+                    launchType = launchDetails.Data.LaunchType;
+                }
 
-            Users.GetLoggedInUser().OnComplete(OnLoggedInUser);
+                Users.GetLoggedInUser().OnComplete(OnLoggedInUser);
+            });
         });
         
         // Handle the user clicking the AUI button for reports

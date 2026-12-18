@@ -84,3 +84,7 @@ Assets/TextMesh Pro/**
 Assets/Oculus/VR.meta
 Assets/Oculus/VR/Editor.meta
 /.utmp
+
+# SDK development-agent credentials are local to the Editor.
+/Assets/Resources/DevAgentSettings.asset
+/Assets/Resources/DevAgentSettings.asset.meta
