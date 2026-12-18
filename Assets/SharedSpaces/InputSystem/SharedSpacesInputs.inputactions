@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "SharedSpacesInputs",
     "maps": [
         {
@@ -101,7 +102,7 @@
                 {
                     "name": "",
                     "id": "e2f9aa65-db06-4c5b-a2e9-41bc8acb9517",
-                    "path": "<XRController>{LeftHand}/joystick",
+                    "path": "<XRController>{LeftHand}/{Primary2DAxis}",
                     "interactions": "",
                     "processors": "StickDeadzone",
                     "groups": "XR Controller",
@@ -123,7 +124,7 @@
                 {
                     "name": "",
                     "id": "b7bf9f75-659f-4f86-8fa6-c1dea7e2c7bf",
-                    "path": "<XRController>{LeftHand}/secondaryButton",
+                    "path": "<XRController>{LeftHand}/{SecondaryButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "XR Controller",
@@ -134,7 +135,7 @@
                 {
                     "name": "",
                     "id": "05065a16-7fd1-41c0-886f-5c4775b96cf0",
-                    "path": "<XRController>{RightHand}/secondaryButton",
+                    "path": "<XRController>{RightHand}/{SecondaryButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "XR Controller",
@@ -200,7 +201,7 @@
                 {
                     "name": "",
                     "id": "265b1a3b-9ef6-47b3-ac29-b54468a25d79",
-                    "path": "<XRController>{RightHand}/joystick",
+                    "path": "<XRController>{RightHand}/{Primary2DAxis}",
                     "interactions": "",
                     "processors": "StickDeadzone",
                     "groups": "XR Controller",
@@ -222,7 +223,7 @@
                 {
                     "name": "",
                     "id": "c5a07d07-8d0d-4759-8358-ca35230ceb8c",
-                    "path": "<XRController>{LeftHand}/primaryButton",
+                    "path": "<XRController>{LeftHand}/{PrimaryButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "XR Controller",
@@ -233,7 +234,7 @@
                 {
                     "name": "",
                     "id": "656eade9-39c0-4b53-84d2-4a57bd52bc1d",
-                    "path": "<XRController>{RightHand}/primaryButton",
+                    "path": "<XRController>{RightHand}/{PrimaryButton}",
                     "interactions": "",
                     "processors": "",
                     "groups": "XR Controller",
