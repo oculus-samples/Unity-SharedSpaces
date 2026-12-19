@@ -85,6 +85,9 @@ Assets/Oculus/VR.meta
 Assets/Oculus/VR/Editor.meta
 /.utmp
 
+# Local Unity Pipeline editor/session settings
+/ProjectSettings/Packages/com.unity.pipeline/
+
 # SDK development-agent credentials are local to the Editor.
 /Assets/Resources/DevAgentSettings.asset
 /Assets/Resources/DevAgentSettings.asset.meta
